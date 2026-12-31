@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الورد الكامل</title>
+<meta name="claude:search" content="متابع يومي للعبادات: الفرائض والوتر وأذكار الصباح والمساء وورد القرآن والعدّادات والصدقة. يبدأ من جديد كل يوم.">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f1;--card:#fff;--ink:#12302c;--line:#d3e0dc;--green:#0f6b57;--gold:#b58a2a;box-sizing:border-box;color-scheme:light;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1d1b;--card:#132a27;--ink:#e8f1ee;--line:#24423d;--green:#43b598;--gold:#e0b858;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0c1d1b;--card:#132a27;--ink:#e8f1ee;--line:#24423d;--green:#43b598;--gold:#e0b858;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.7 Tajawal,Tahoma,sans-serif}
+main{max-width:640px;margin:auto;padding:20px 14px 40px}
+h1,h2{font-family:Amiri,serif;text-align:center}
+h2{color:var(--green);margin:26px 0 8px}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+#sum{text-align:center}
+.list,.z{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.row{display:flex;gap:12px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line)}
+.row label{flex:1;display:flex;gap:12px;align-items:center}
+input{width:23px;height:23px;accent-color:var(--green)}
+a{color:var(--green)}
+.tabs{display:flex;gap:8px;margin-bottom:10px}
+button{font:inherit;cursor:pointer;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;touch-action:manipulation}
+.tabs button{flex:1}
+.tabs [aria-pressed=true]{background:var(--green);color:var(--bg);font-weight:700}
+.z{display:block;width:100%;margin-bottom:10px;padding:14px;text-align:center}
+.z p{font:1.3rem/2.1 Amiri,serif}
+.z b{color:var(--gold)}
+.z.done{border:2px solid var(--gold);opacity:.6}
+:root{--bg:#f6f2e9;--card:#fdfbf6;--ink:#33403b;--line:#e4ddcd;--green:#4f7a67;--gold:#a8894f;--q:#e8f0e7;--qi:#3f6b52;--d:#f6ecdc;--di:#80612f;--t:#e7eef1;--ti:#44687a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#171c1a;--card:#1f2623;--ink:#d9ded6;--line:#323b36;--green:#8fb8a2;--gold:#c9ad75;--q:#1e2b23;--qi:#9cc4a6;--d:#2c271d;--di:#d3b988;--t:#1d282e;--ti:#9fc0d0}}
+:root[data-theme=dark]{--bg:#171c1a;--card:#1f2623;--ink:#d9ded6;--line:#323b36;--green:#8fb8a2;--gold:#c9ad75;--q:#1e2b23;--qi:#9cc4a6;--d:#2c271d;--di:#d3b988;--t:#1d282e;--ti:#9fc0d0}
+body{line-height:1.8}
+.q{--c:var(--qi);background:var(--q)}.d{--c:var(--di);background:var(--d)}.t{--c:var(--ti);background:var(--t)}
+.z{border:1px solid transparent;border-right:5px solid var(--c);padding:18px 16px;margin-bottom:14px}
+.z p{line-height:2.3;margin:4px 0 8px}
+.z small{display:block;color:var(--c);font-weight:700}
+.z b{color:var(--c)}
+.z.q p{font-size:1.45rem}
+.z.done{border:2px solid var(--c);opacity:.65}
+#quran,#sleep{background:var(--q);border-color:transparent}
+.row a{color:var(--qi)}
+.key{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.key span{padding:2px 14px;border-radius:20px;color:var(--c);font-size:.9rem;font-weight:700}
+.z{margin-bottom:6px}
+.u{display:block;margin:0 auto 18px 0;padding:6px 14px;font-size:.9rem}
+.u:disabled{opacity:.35;cursor:default}
+</style>
+</head>
+<body>
+<main>
+<h1>الورد الكامل</h1>
+<p id="sum" aria-live="polite"></p><div class="bar"><i id="bar"></i></div>
+<div class="key"><span class="q">قرآن</span><span class="d">أدعية</span><span class="t">تسبيح وذكر</span></div>
+<h2>الصلاة</h2><div class="list" id="salah"></div>
+<h2>أذكار الصباح والمساء</h2>
+<div class="tabs"><button data-t="m">أذكار الصباح</button><button data-t="e">أذكار المساء</button></div>
+<div id="adhkar"></div>
+<h2>ورد القرآن الأساسي</h2><div class="list" id="quran"></div>
+<h2>قبل النوم</h2><div class="list" id="sleep"></div>
+<h2>العدّادات</h2><div id="count"></div>
+<h2>الصدقة والدعاء</h2><div class="list" id="other"></div>
+<p style="text-align:center;margin-top:20px"><button id="reset">ابدأ اليوم من جديد</button></p>
+</main>
+<script>
+const $=id=>document.getElementById(id),ar=n=>n.toLocaleString('ar-EG');
+const lists={salah:[['fajr','الفجر'],['dhuhr','الظهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشاء'],['witr','ركعة الوتر']],
+quran:[['baq','سورة البقرة','2'],['waq','سورة الواقعة','56'],['yas','سورة يس','36'],['juz','جزء أو نصف جزء','juz/1'],['kur','آية الكرسي','2/255'],['bend','آخر سورة البقرة','2/285-286'],['duk','سورة الدخان','44'],['mulk','سورة الملك','67'],['jinn','سورة الجن','72']],
+sleep:[['syas','سورة يس','36'],['smulk','سورة الملك','67'],['hashr','آخر سورة الحشر','59/21-24']],
+other:[['sad','صدقة اليوم'],['dua','دعوت ربنا']]};
+function adhkar(e){const A=e?'أمسينا':'أصبحنا',day=e?'هذه الليلة':'هذا اليوم',f=e?'ها':'ه',after=e?'بعدها':'بعده';return[
+['الله لا إله إلا هو الحي القيوم لا تأخذه سنة ولا نوم له ما في السماوات وما في الأرض من ذا الذي يشفع عنده إلا بإذنه يعلم ما بين أيديهم وما خلفهم ولا يحيطون بشيء من علمه إلا بما شاء وسع كرسيه السماوات والأرض ولا يئوده حفظهما وهو العلي العظيم',1],
+['بسم الله الرحمن الرحيم ۝ قل هو الله أحد ۝ الله الصمد ۝ لم يلد ولم يولد ۝ ولم يكن له كفوا أحد',3],
+['بسم الله الرحمن الرحيم ۝ قل أعوذ برب الفلق ۝ من شر ما خلق ۝ ومن شر غاسق إذا وقب ۝ ومن شر النفاثات في العقد ۝ ومن شر حاسد إذا حسد',3],
+['بسم الله الرحمن الرحيم ۝ قل أعوذ برب الناس ۝ ملك الناس ۝ إله الناس ۝ من شر الوسواس الخناس ۝ الذي يوسوس في صدور الناس ۝ من الجنة والناس',3],
+[`${A} و${e?'أمسى':'أصبح'} الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، رب أسألك خير ما في ${day} وخير ما ${after}، وأعوذ بك من شر ما في ${day} وشر ما ${after}، رب أعوذ بك من الكسل وسوء الكبر، رب أعوذ بك من عذاب في النار وعذاب في القبر`,1],
+[e?'اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير':'اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور',1],
+['اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي، وأبوء بذنبي، فاغفر لي فإنه لا يغفر الذنوب إلا أنت',1],
+[`اللهم إني ${e?'أمسيت':'أصبحت'} أشهدك، وأشهد حملة عرشك، وملائكتك، وجميع خلقك، أنك أنت الله لا إله إلا أنت وحدك لا شريك لك، وأن محمدا عبدك ورسولك`,4],
+[`اللهم ما ${e?'أمسى':'أصبح'} بي من نعمة أو بأحد من خلقك فمنك وحدك لا شريك لك، فلك الحمد ولك الشكر`,1],
+['اللهم عافني في بدني، اللهم عافني في سمعي، اللهم عافني في بصري، لا إله إلا أنت. اللهم إني أعوذ بك من الكفر والفقر، وأعوذ بك من عذاب القبر، لا إله إلا أنت',3],
+['اللهم إني أعوذ بك من الهم والحزن، والعجز والكسل، والجبن والبخل، وغلبة الدين وقهر الرجال',1],
+['حسبي الله لا إله إلا هو عليه توكلت وهو رب العرش العظيم',7],
+['اللهم إني أسألك العفو والعافية في الدنيا والآخرة، اللهم إني أسألك العفو والعافية في ديني ودنياي وأهلي ومالي، اللهم استر عوراتي، وآمن روعاتي، اللهم احفظني من بين يدي، ومن خلفي، وعن يميني، وعن شمالي، ومن فوقي، وأعوذ بعظمتك أن أغتال من تحتي',1],
+['اللهم عالم الغيب والشهادة، فاطر السماوات والأرض، رب كل شيء ومليكه، أشهد أن لا إله إلا أنت، أعوذ بك من شر نفسي، ومن شر الشيطان وشركه، وأن أقترف على نفسي سوءا أو أجره إلى مسلم',1],
+['بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم',3],
+['رضيت بالله ربا، وبالإسلام دينا، وبمحمد صلى الله عليه وسلم نبيا',3],
+['يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله، ولا تكلني إلى نفسي طرفة عين',1],
+[`${A} و${e?'أمسى':'أصبح'} الملك لله رب العالمين، اللهم إني أسألك خير ${day}: فتح${f}، ونصر${f}، ونور${f}، وبركت${f}، وهدا${f}، وأعوذ بك من شر ما في${f} وشر ما ${after}`,1],
+[`${A} على فطرة الإسلام، وعلى كلمة الإخلاص، وعلى دين نبينا محمد صلى الله عليه وسلم، وعلى ملة أبينا إبراهيم حنيفا مسلما وما كان من المشركين`,1],
+['لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير',10],
+['سبحان الله وبحمده',100],
+...(e?[['أعوذ بكلمات الله التامات من شر ما خلق',3]]:[['سبحان الله وبحمده، عدد خلقه، ورضا نفسه، وزنة عرشه، ومداد كلماته',3],['اللهم إني أسألك علما نافعا، ورزقا طيبا، وعملا متقبلا',1]])]}
+const counters=[['أستغفر الله',100],['اللهم صلِّ على سيدنا محمد',100],['سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر، ولا حول ولا قوة إلا بالله',33]];
+const sets={m:adhkar(false),e:adhkar(true),c:counters};
+const today=()=>new Date().toDateString();
+let d={day:today(),v:{}},tab=new Date().getHours()<15?'m':'e';
+try{d=JSON.parse(localStorage.getItem('wird2'))||d}catch(x){}
+const card=(p,[t,m],i)=>{const v=d.v[p+i]||0;const k=/^(بسم الله الرحمن|الله لا إله)/.test(t)?['q','قرآن']:/^(سبحان|لا إله|أستغفر|اللهم صلِّ)/.test(t)?['t','تسبيح وذكر']:['d','دعاء'];return`<button class="z ${k[0]} ${v>=m?'done':''}" data-z="${p+i}" data-m="${m}"><small>${k[1]}</small><p>${t}</p><b>${v>=m?'✓ تم':ar(v)+' / '+ar(m)}</b></button><button class="u" data-u="${p+i}" ${v?'':'disabled'}>↶ تراجع عن عدّة</button>`};
+const full=p=>sets[p].every(([,m],i)=>(d.v[p+i]||0)>=m);
+function render(){
+ if(d.day!==today())d={day:today(),v:{}};
+ for(const[g,l]of Object.entries(lists))$(g).innerHTML=l.map(([k,n,u])=>`<div class="row"><label><input type="checkbox" data-k="${k}" ${d.v[k]?'checked':''}>${n}</label>${u?`<a href="https://quran.com/${u}" target="_blank" rel="noopener">اقرأ</a>`:''}</div>`).join('');
+ $('adhkar').innerHTML=sets[tab].map((x,i)=>card(tab,x,i)).join('');
+ $('count').innerHTML=counters.map((x,i)=>card('c',x,i)).join('');
+ document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tab));
+ const keys=Object.values(lists).flat(),done=keys.filter(([k])=>d.v[k]).length+['m','e','c'].filter(full).length,total=keys.length+3;
+ $('bar').style.width=done/total*100+'%';
+ $('sum').textContent=`أنجزت ${ar(done)} من ${ar(total)}`;
+ try{localStorage.setItem('wird2',JSON.stringify(d))}catch(x){}
+}
+const roll=()=>{if(d.day!==today())d={day:today(),v:{}}};
+document.addEventListener('change',e=>{roll();d.v[e.target.dataset.k]=e.target.checked;render()});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;roll();
+ if(b.dataset.t)tab=b.dataset.t;
+ else if(b.dataset.u)d.v[b.dataset.u]=Math.max((d.v[b.dataset.u]||0)-1,0);
+ else if(b.dataset.z){const k=b.dataset.z;d.v[k]=Math.min((d.v[k]||0)+1,+b.dataset.m);navigator.vibrate&&navigator.vibrate(15)}
+ else if(b.id==='reset'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='اضغط مرة أخرى للتأكيد';return}d.v={};delete b.dataset.sure;b.textContent='ابدأ اليوم من جديد'}
+ render()});
+document.addEventListener('visibilitychange',render);
+render();
+</script>
+</body>
+</html>
